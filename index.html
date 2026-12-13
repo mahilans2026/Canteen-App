@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canteen App | Order Ahead</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="phone">
+    <section id="welcome" class="screen welcome">
+      <div class="welcome-copy"><span>Welcome to our</span><strong>canteen</strong></div>
+      <button class="primary light" data-go="signin">Get started</button>
+    </section>
+
+    <section id="signin" class="screen signin hidden">
+      <button class="back" data-go="welcome" aria-label="Go back">‹</button>
+      <button class="sign-button" data-go="menu">sign in</button>
+      <p class="tagline">happiness in every bite</p>
+    </section>
+
+    <section id="menu" class="screen menu hidden">
+      <button class="back" data-go="signin" aria-label="Go back">‹</button>
+      <header class="menu-heading"><span>Snacks</span><h1>Menu</h1><small>Small Bites ♡ Big Happiness</small></header>
+      <nav class="tabs" aria-label="Food categories">
+        <button class="tab active" data-category="all">All</button>
+        <button class="tab" data-category="snacks">Veg Snacks</button>
+        <button class="tab" data-category="rolls">Rolls & Wraps</button>
+        <button class="tab" data-category="starters">Starters</button>
+        <button class="tab" data-category="drinks">Beverages</button>
+      </nav>
+      <div class="menu-list" id="menu-list"></div>
+      <div class="cart-bar"><span id="cart-summary">0 items · ₹0</span><button id="view-cart">View order</button></div>
+    </section>
+
+    <section id="cart" class="screen cart hidden">
+      <button class="back" data-go="menu">‹</button>
+      <h1>Your order</h1><p class="muted">Check your items before continuing.</p>
+      <div id="cart-items"></div>
+      <div class="total-line"><span>Total</span><strong id="cart-total">₹0</strong></div>
+      <button class="primary" id="checkout">Continue</button>
+    </section>
+
+    <section id="preorder" class="screen preorder hidden">
+      <button class="back" data-go="cart">‹</button>
+      <h1><span>PRE</span><br>ORDER</h1>
+      <p class="chalk-note">Fresh Food · Good Mood</p>
+      <div class="order-preview"><div class="preview-emoji">🍟</div><h2>Order ahead!</h2><p>Your food will be freshly prepared.</p></div>
+      <p class="selected-total" id="preorder-total">Place order</p>
+      <button class="primary red" id="place-order">Place order</button>
+    </section>
+
+    <section id="qr" class="screen qr hidden">
+      <button class="back" data-go="preorder">‹</button>
+      <h1>Scan to satisfy<br>your cravings</h1>
+      <div class="qr-placeholder" aria-label="Decorative QR code"><div class="qr-pattern"></div></div>
+      <button class="proceed" data-go="token">PROCEED</button>
+      <p>Enjoy your food...!</p>
+    </section>
+
+    <section id="token" class="screen token hidden">
+      <div class="token-card"><small>FOOD TOKEN</small><strong id="token-number">08</strong><span>Good Food · Good Mood</span></div>
+      <p>Your order token</p>
+      <button class="primary" data-go="complete">Continue</button>
+    </section>
+
+    <section id="complete" class="screen complete hidden">
+      <div class="complete-card"><p>“YOUR ORDER<br>IS ON ITS WAY TO<br>DELICIOUSNESS”</p></div>
+      <button class="primary" data-go="menu">Back to menu</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
